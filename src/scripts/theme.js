@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.setAttribute("data-theme", "dark");
         button.textContent = "Dark Theme";
     }
+
+    button.addEventListener("click", ChangeTheme);
 });
 
 function ChangeTheme() {

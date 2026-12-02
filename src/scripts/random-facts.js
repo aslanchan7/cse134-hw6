@@ -103,6 +103,8 @@ customElements.define('random-facts', RandomFacts);
 const toggleBtn = document.querySelector('#toggle-compact');
 const facts = document.querySelector('random-facts');
 
-toggleBtn.addEventListener('click', () => {
-    facts.changePanelMode();
-});
+if (toggleBtn && facts) {
+    toggleBtn.addEventListener('click', () => {
+        facts.changePanelMode();
+    });
+}

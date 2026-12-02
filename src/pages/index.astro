@@ -3,18 +3,6 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Aslan's Portfolio">
-	<noscript>Your browser does not support JavaScript!</noscript>
-	<header>
-		<nav>
-			<a href="#about">About</a>
-			<a href="#projects">Projects</a>
-			<!-- <a href="#contact">Contact</a> -->
-			<a href="/form-no-js.html">Contact &lpar;no JS&rpar;</a>
-			<a href="/form-with-js.html">Contact &lpar;JS&rpar;</a>
-		</nav>
-		<button id="theme-button" type="button" onclick="ChangeTheme()">Dark Theme</button>
-	</header>
-
 	<main>
 		<landing-page-section>
 			<landing-page-intro>
@@ -122,17 +110,12 @@ import Layout from "../layouts/Layout.astro";
 			<button commandfor="confirmation-dialog" command="close">Close</button>
 		</dialog>
 
-		<script>
-			let canvas = document.getElementById("my-test-canvas");
-			let ctx = canvas.getContext("2d");
-			ctx.fillStyle = "#000000";
-			// ctx.fillRect(0, 0, 80, 80);
-			ctx.fillRect(0, 20, 100, 100);
-		</script>
-
 		<random-facts>
 			<noscript>Enable JavaScript to load live data for this widget.</noscript>
 			<button id="toggle-compact" type="button" aria-pressed="false">Toggle Compact Fact Box</button>
 		</random-facts>
 	</main>
+	<script>
+		import "../scripts/random-facts.js";
+	</script>
 </Layout>
