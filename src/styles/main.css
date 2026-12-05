@@ -1,9 +1,9 @@
 @font-face {
   font-family: 'Inter';
-  src: url('/assets//fonts/Inter-VariableFont_opsz\,wght.ttf') format('ttf');
+  src: url('/assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap; /* Keeps text visible while loading */
+  font-display: swap; 
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,6 +45,28 @@ body {
     color: var(--color-text);
 }
 
+.custom-button-style {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8em 1em;
+    border-radius: 8px;
+    border: 2px solid var(--color-secondary);
+    background: var(--color-secondary-20);
+    text-decoration-line: none;
+    color: var(--color-text);
+
+    &:is(:hover, :focus-visible) {
+        background-color: var(--color-primary);
+        color: var(--color-bg);
+        cursor: pointer;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
 header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -55,27 +77,6 @@ header {
 header button {
     grid-column: 3;
     justify-self: end;
-
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    border: 2px solid var(--color-secondary);
-    background: var(--color-secondary-20);
-    text-decoration-line: none;
-    color: var(--color-text);
-}
-
-header button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
-}
-
-header button:focus {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
 }
 
 nav {
@@ -103,7 +104,7 @@ nav a:hover {
     color: var(--color-accent);
 }
 
-nav a:focus {
+nav a:focus-visible {
     cursor: pointer;
     color: var(--color-accent);
 }
@@ -114,6 +115,7 @@ landing-page-section {
     margin-block: auto;
     align-items: center;
     justify-content: center;
+    flex-direction: row;
 }
 
 landing-page-intro {
@@ -140,29 +142,6 @@ landing-page-intro p {
 landing-page-buttons {
     display: flex;
     gap: 0.5rem;
-}
-
-landing-page-buttons a {
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    border: 2px solid var(--color-secondary);
-    background: var(--color-secondary-20);
-    text-decoration-line: none;
-    color: var(--color-text);
-}
-
-landing-page-buttons a:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
-}
-
-landing-page-buttons a:focus {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
 }
 
 #landing-page-img {
@@ -195,7 +174,7 @@ about-me-section h2 {
     align-self: center;
     color: var(--color-primary);
     font-size: 2rem;
-    line-height: 0;
+    /* line-height: 1.2; */
 }
 
 #projects {
@@ -210,18 +189,24 @@ project-cards-section {
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
+    margin-bottom: 2rem;
 }
 
 .project-card {
     display: flex;
     flex-direction: column;
     width: 25rem;
-    height: 30rem;
+    height: 27rem;
     background-color: var(--color-secondary-20);
     text-decoration-line: none;
     color: var(--color-text);
+    border-radius: 8px;
 }
 
+.project-card img {
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
 
 .project-card h3 {
     color: var(--color-accent);
@@ -230,7 +215,6 @@ project-cards-section {
     margin-block: 1rem;
 }
 
-/* All <p> tags after <h3> in .project card will have this margin-inline style */
 .project-card h3 ~ p {
     margin-inline: 1rem;
 } 
@@ -246,7 +230,6 @@ project-card-info {
     background: var(--color-card-info-bg);
 }
 
-/* Only apply this margin-inline to <p> tags that are directly under project-card-info */
 project-card-info > p {
     margin-inline: 1rem;
 }
@@ -255,37 +238,16 @@ project-card-info > p {
     scale: 1.02;
 }
 
-.project-card:focus {
+.project-card:focus-visible {
     scale: 1.02;
 }
  
-#load-more-button {
+/* #load-more-button {
     display: block;
     max-width: fit-content;
     margin-inline: auto;
     margin-block: 1rem;
-
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    border: 2px solid var(--color-secondary);
-    background: var(--color-secondary-20);
-    text-decoration-line: none;
-    color: var(--color-text);
-}
-
-#load-more-button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
-}
-
-#load-more-button:focus {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
-}
+} */
 
 form {
     max-width: 50rem;
@@ -312,32 +274,11 @@ form button {
     max-width: fit-content;
     margin-inline: auto;
     margin-block-start: 1rem;
-
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 0.8em 1em;
-    border-radius: 8px;
-    border: 2px solid var(--color-secondary);
-    background: var(--color-secondary-20);
-    text-decoration-line: none;
-    color: var(--color-text);
 }
 
 form label {
     font-size: 1rem;
     margin-inline-end: 1rem;
-}
-
-form button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
-}
-
-form button:focus {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
-    cursor: pointer;
 }
 
 label-input-container {
@@ -364,32 +305,11 @@ random-facts {
     button {
         display: block;
         max-width: fit-content;
-
-        font-size: 1rem;
-        font-weight: 600;
-        padding: 0.8em 1em;
-        border-radius: 8px;
-        border: 2px solid var(--color-secondary);
-        background: var(--color-secondary-20);
-        text-decoration-line: none;
-        color: var(--color-text);
-    }
-
-    button:hover {
-        background-color: var(--color-primary);
-        color: var(--color-bg);
-        cursor: pointer;
-    }
-
-    button:focus {
-        background-color: var(--color-primary);
-        color: var(--color-bg);
-        cursor: pointer;
     }
 }
 
 random-facts:not(:defined) button {
-    display: none
+    display: none;
 }
 
 footer {
@@ -398,8 +318,83 @@ footer {
     justify-content: center;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (width < 768px) {
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding-block: 1rem;
+    }
+
+    header button {
+        grid-column: auto;
+        justify-self: auto;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 0.25rem 1.5rem;
+        padding-block: 0.5rem;
+    }
+
+    nav a {
+        font-size: 1.25rem;
+    }
+
     landing-page-section {
-        flex-direction: row;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    #landing-page-img {
+        order: -1;
+        width: min(14rem, 70%);
+        margin-left: 0;
+    }
+
+    landing-page-intro {
+        width: 100%;
+        align-items: center;
+    }
+
+    landing-page-intro h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+        margin-bottom: 0;
+    }
+
+    landing-page-intro p {
+        font-size: 1.125rem;
+        text-align: center;
+    }
+
+    landing-page-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    about-me-section {
+        padding-inline: 1.25rem;
+        text-align: center;
+    }
+
+    about-me-section h2 {
+        margin-block: 0.5rem;
+    }
+
+    project-cards-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card {
+        width: 100%;
+        max-width: 25rem;
+    }
+
+    fieldset {
+        padding-inline: 1rem;
     }
 }

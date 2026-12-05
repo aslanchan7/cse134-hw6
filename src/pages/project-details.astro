@@ -1,39 +1,43 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/project-details.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Layout title="Project Details">
-    <main>
-        <!-- <iframe src="https://www.youtube.com/watch?v=qXmt0UGW8rk" title="Mariposa Trailer"></iframe> -->
-        <video autoplay>
-            <source src="/assets/videos/way-of-feng-shui.webm" type="video/webm"/>
-            Your browser does not support the video tag.
-        </video>
-        <h2>Project Name</h2>
-        <h3>Subheading 1</h3>
-        <p>Here are 3 things I contributed to the project.</p>
-        <ul>
-            <li>Thing 1</li>
-            <li>Thing 2</li>
-            <li>Thing 3</li>
-        </ul>
+  <main class="project-detail">
+    <a class="back-link custom-button-style" href={`${base}/#projects`}>
+      &larr; Back to projects
+    </a>
+    <video autoplay>
+      <source src="/assets/videos/way-of-feng-shui.webm" type="video/webm" />
+      Your browser does not support the video tag.
+    </video>
+    <h2>Project Name</h2>
+    <h3>Subheading 1</h3>
+    <p>Here are 3 things I contributed to the project.</p>
+    <ul>
+      <li>Thing 1</li>
+      <li>Thing 2</li>
+      <li>Thing 3</li>
+    </ul>
 
-        <br />
-        <h3>Subheading 2</h3>
-        <p>Here are the steps I took to create this feature.</p>
-        <ol>
-            <li>Step 1</li>
-            <li>Step 2</li>
-            <li>Step 3</li>
-        </ol>
+    <br />
+    <h3>Subheading 2</h3>
+    <p>Here are the steps I took to create this feature.</p>
+    <ol>
+      <li>Step 1</li>
+      <li>Step 2</li>
+      <li>Step 3</li>
+    </ol>
 
-        <br />
-        <h3>Subheading 3</h3>
-        <p>Finally, here is some music I made for the game.</p>
-        <audio controls="controls">
-            <source src="/assets/audio/way-of-feng-shui.wav" type="audio/wav"/>
-            Your browser does not support the audio tag.
-        </audio>
-    </main>
+    <br />
+    <h3>Subheading 3</h3>
+    <p>Finally, here is some music I made for the game.</p>
+    <audio controls="controls">
+      <source src="/assets/audio/way-of-feng-shui.wav" type="audio/wav" />
+      Your browser does not support the audio tag.
+    </audio>
+  </main>
 </Layout>

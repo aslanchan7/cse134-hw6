@@ -1,6 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
+
 <header>
   <nav aria-label="Main">
     <a href={`${base}/`}>Home</a>
@@ -8,5 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <a href={`${base}/#projects`}>Projects</a>
     <a href={`${base}/#contact`}>Contact</a>
   </nav>
-  <button id="theme-button" type="button">Dark Theme</button>
+  <button id="theme-button" type="button" class="custom-button-style">
+    Dark Theme
+  </button>
 </header>

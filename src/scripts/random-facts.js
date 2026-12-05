@@ -19,6 +19,7 @@ class RandomFacts extends HTMLElement {
         this.button = document.createElement("button");
         this.button.type = "button";
         this.button.textContent = "Next Fact";
+        this.button.classList.add("custom-button-style");
 
         this.status = document.createElement('p');
         this.status.setAttribute("role", "status");

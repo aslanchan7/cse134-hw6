@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import "../styles/project-details.css";
+
+// One page per Markdown file in src/content/projects/, at /projects/<file-name>/
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout title={`${data.title} | Aslan Chan`}>
+  <main class="project-detail">
+    <a class="button back-link custom-button-style" href={`${base}/#projects`}>
+      &larr; Back to projects
+    </a>
+
+    {data.video ? (
+      <video autoplay preload="metadata" poster={`${base}${data.image}`}>
+        <source src={`${base}${data.video}`} type="video/webm" />
+        Your browser does not support the video tag.
+      </video>
+    ) : (
+      <img id="project-hero" src={`${base}${data.image}`} alt={data.imageAlt} />
+    )}
+
+    <h1>{data.title}</h1>
+    <Content />
+  </main>
+</Layout>
