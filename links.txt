@@ -1,4 +1,4 @@
 https://github.com/aslanchan7/cse134-hw6
 https://aslan-cse134-hw6.netlify.app/
-https://aslan-cse134-hw6.netlify.app//#projects
-https://aslan-cse134-hw6.netlify.app//mariposa/
+https://aslan-cse134-hw6.netlify.app/#projects
+https://aslan-cse134-hw6.netlify.app/mariposa/

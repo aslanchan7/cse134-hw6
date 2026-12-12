@@ -2,6 +2,8 @@
 
 Node Version: `v26.14.0`
 
+Generated Output Folder: `/dist`
+
 ```
 npm install
 npm run build
