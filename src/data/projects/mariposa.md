@@ -9,6 +9,7 @@ tools: [Unity, C#]
 image: /assets/images/mariposa.jpg
 imageAlt: Mariposa title art
 video: /assets/videos/mariposa.webm
+repo: vgdc-ucsd/Mariposa
 links: []
 ---
 

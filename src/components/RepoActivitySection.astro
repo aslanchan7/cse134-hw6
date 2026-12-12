@@ -1,0 +1,35 @@
+---
+// "Latest development activity" block for a project page. Rendered only for projects
+// that have a `repo` in their front matter. The script ships only on those pages.
+import "../styles/repo-activity.css";
+
+const { repo } = Astro.props;
+const repoUrl = `https://github.com/${repo}`;
+---
+
+<section class="repo-activity-section" aria-labelledby="repo-activity-heading">
+  <h2 id="repo-activity-heading">GitHub Commit History</h2>
+  <p>
+    Below are the newest commits to its public GitHub repository, loaded live each time you open this page.
+  </p>
+
+  <div class="repo-controls" hidden>
+    <label for="commit-count">Commits to show</label>
+    <select id="commit-count">
+      <option value="3">3</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+    </select>
+  </div>
+
+  <repo-activity repo={repo} count="5">
+    <p>
+      The live commit list needs JavaScript. You can still
+      <a href={`${repoUrl}/commits`}>browse the newest commits on GitHub</a>.
+    </p>
+  </repo-activity>
+</section>
+
+<script>
+  import "../scripts/repo-activity.js";
+</script>

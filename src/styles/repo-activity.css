@@ -1,0 +1,128 @@
+/* Styles for the project page's "Latest development activity" block.
+   The component reads these custom properties, so a page can retheme it, e.g.
+   repo-activity { --repo-activity-bg: #111; }
+   By default it follows the site theme variables, so dark and light both work. */
+
+.repo-activity-section {
+    margin-block: 2.5rem;
+}
+
+.repo-controls {
+    margin: 1rem 0 0 2rem;
+}
+
+.repo-controls select {
+    margin-inline-start: 0.5rem;
+    padding: 0.5em 0.75em;
+    border: 2px solid var(--color-secondary);
+    border-radius: 8px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+}
+
+repo-activity {
+    --repo-activity-bg: var(--color-secondary-20);
+    --repo-activity-text: var(--color-text);
+    --repo-activity-muted: color-mix(in srgb, var(--color-text) 78%, var(--color-bg));
+    --repo-activity-border: var(--color-secondary);
+    --repo-activity-accent: var(--color-accent);
+
+    display: block;
+    box-sizing: border-box;
+    max-width: 50rem;
+    margin: 1rem 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--repo-activity-border);
+    border-radius: 8px;
+    background: var(--repo-activity-bg);
+    color: var(--repo-activity-text);
+}
+
+/* The page-wide `p`, `ol` and `h2` rules indent things; undo that inside the box */
+repo-activity p {
+    margin-inline: 0;
+}
+
+repo-activity .repo-activity__headline {
+    margin-block: 0;
+    font-weight: 600;
+}
+
+repo-activity ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+repo-activity li {
+    display: grid;
+    gap: 0.15rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--repo-activity-border);
+}
+
+repo-activity li:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+}
+
+repo-activity li a {
+    color: var(--repo-activity-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+}
+
+repo-activity li a:hover {
+    text-decoration-thickness: 0.2em;
+}
+
+repo-activity .repo-activity__meta {
+    color: var(--repo-activity-muted);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+repo-activity code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+repo-activity .repo-activity__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+repo-activity .repo-activity__status {
+    flex: 1 1 14rem;
+    margin-block: 0;
+    color: var(--repo-activity-muted);
+    font-size: 0.875rem;
+}
+
+repo-activity[data-state="error"] .repo-activity__status {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 4px solid var(--repo-activity-accent);
+    color: var(--repo-activity-text);
+}
+
+repo-activity[data-state="loading"] .repo-activity__list {
+    opacity: 0.6;
+}
+
+repo-activity button[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+repo-activity .repo-activity__more {
+    display: inline-block;
+    margin-block-start: 1rem;
+    color: var(--repo-activity-text);
+    text-underline-offset: 0.2em;
+}
