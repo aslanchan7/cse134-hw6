@@ -1,18 +1,11 @@
-// <repo-activity repo="owner/name" count="5"></repo-activity>
-//
-// Shows the newest commits of a public GitHub repository, fetched in the browser.
-// The page can change the observed `count` attribute (see the <select> in
-// RepoActivitySection.astro); the choice is remembered in localStorage.
-
 const API_ROOT = "https://api.github.com";
-const FETCH_LIMIT = 10; // fetched once; `count` only changes how many are shown
+const FETCH_LIMIT = 10; 
 const TIMEOUT_MS = 8000;
 const ALLOWED_COUNTS = [3, 5, 10];
 const DEFAULT_COUNT = 5;
 const STORAGE_KEY = "repo-activity-count";
 const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 
-// One error type so the catch block can turn every failure into plain language.
 class FetchProblem extends Error {
     constructor(kind, status) {
         super(`${kind}${status ? ` (${status})` : ""}`);
@@ -45,7 +38,6 @@ function describeProblem(error) {
     return "Couldn't reach GitHub. Check your internet connection.";
 }
 
-// Keep only well-formed commits so one odd entry can't break the whole list.
 function parseCommits(data) {
     if (!Array.isArray(data)) throw new FetchProblem("format");
 
@@ -126,7 +118,6 @@ class RepoActivity extends HTMLElement {
     }
 
     attributeChangedCallback() {
-        // Runs before build() when the attribute is first parsed; only re-render once data exists.
         if (this.commits) this.render();
     }
 
@@ -175,8 +166,6 @@ class RepoActivity extends HTMLElement {
                 { signal: AbortSignal.timeout?.(TIMEOUT_MS) },
             );
 
-            // fetch() only rejects on network failure; an HTTP 404 or 500 still "succeeds",
-            // so the status has to be checked by hand.
             if (!response.ok) {
                 if (response.status === 403 || response.status === 429) throw new FetchProblem("rate-limit", response.status);
                 if (response.status === 404) throw new FetchProblem("not-found", 404);
@@ -238,8 +227,6 @@ class RepoActivity extends HTMLElement {
     }
 
     setState(state, message = "") {
-        this.dataset.state = state; // CSS hook: loading | success | error
-        // aria-disabled (not the disabled attribute) so a focused button keeps keyboard focus while loading
         this.refresh.setAttribute("aria-disabled", String(state === "loading"));
 
         if (state === "loading") {
@@ -257,8 +244,6 @@ class RepoActivity extends HTMLElement {
             if (!this.commits) this.headline.textContent = "Recent commits aren't available right now.";
         }
     }
-
-    // ----- the page's <select> calls this (HW5 pattern: control changes an observed attribute) -----
 
     setCount(value) {
         const number = Number(value);
@@ -287,8 +272,6 @@ class RepoActivity extends HTMLElement {
 
 customElements.define("repo-activity", RepoActivity);
 
-// Wire up the surrounding page's control. It starts hidden in the HTML because
-// it does nothing without JavaScript, so it is revealed here.
 const select = document.querySelector("#commit-count");
 const widget = document.querySelector("repo-activity");
 
