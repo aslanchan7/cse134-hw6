@@ -1,8 +1,3 @@
-/* Styles for the project page's "Latest development activity" block.
-   The component reads these custom properties, so a page can retheme it, e.g.
-   repo-activity { --repo-activity-bg: #111; }
-   By default it follows the site theme variables, so dark and light both work. */
-
 .repo-activity-section {
     margin-block: 2.5rem;
 }
@@ -27,6 +22,7 @@ repo-activity {
     --repo-activity-muted: color-mix(in srgb, var(--color-text) 78%, var(--color-bg));
     --repo-activity-border: var(--color-secondary);
     --repo-activity-accent: var(--color-accent);
+    --repo-activity-color-primary: var(--color-primary);
 
     display: block;
     box-sizing: border-box;
@@ -39,7 +35,6 @@ repo-activity {
     color: var(--repo-activity-text);
 }
 
-/* The page-wide `p`, `ol` and `h2` rules indent things; undo that inside the box */
 repo-activity p {
     margin-inline: 0;
 }
@@ -55,6 +50,10 @@ repo-activity ol {
     margin: 1rem 0;
     padding: 0;
     list-style: none;
+}
+
+repo-activity p a {
+    color: var(--repo-activity-color-primary);
 }
 
 repo-activity li {
