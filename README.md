@@ -70,6 +70,7 @@ for the new filter and sort features. For the JS, I would need to listen for cha
 I ran the given prompt on the `load()` method of `src/scripts/repo-activity.js`:
 
 AI review
+
 ![Screenshot of AI code review](ai-code-review.png)
 
 The AI review recommended me to separate the error catching for network requests (fetching from GitHub) and rendering. It describes where in the code it does this in the screenshot above. 
